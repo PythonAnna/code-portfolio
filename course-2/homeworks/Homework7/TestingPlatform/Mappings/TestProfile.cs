@@ -1,6 +1,6 @@
 ﻿using AutoMapper;
 using TestingPlatform.API.Requests.Test;
-using TestingPlatform.API.Responses;
+using TestingPlatform.API.Responses.Test;
 using TestingPlatform.Application.Dtos;
 using TestingPlatform.Domain.Models;
 
@@ -11,8 +11,8 @@ namespace TestingPlatform.API.Mappings
         public TestProfile()
         {
             CreateMap<TestDto, TestResponse>();
-            //CreateMap<TestDto, TestForManagerResponse>();
-            //CreateMap<TestDto, TestForStudentResponse>();
+            CreateMap<TestDto, TestForManagerResponse>();
+            CreateMap<TestDto, TestForStudentResponse>();
             CreateMap<CreateTestRequest, TestDto>()
                 .ForMember(d => d.Id, m => m.Ignore())
                 .ForMember(d => d.Title, m => m.MapFrom(s => s.Title))

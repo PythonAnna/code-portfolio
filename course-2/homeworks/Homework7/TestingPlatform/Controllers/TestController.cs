@@ -3,11 +3,11 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using System.Threading.Tasks;
 using TestingPlatform.API.Requests.Test;
-using TestingPlatform.API.Responses;
 using TestingPlatform.Application.Dtos;
 using TestingPlatform.Application.Interfaces;
 using TestingPlatform.Infrastructure.Repositories;
 using TestingPlatform.Domain.Enum;
+using TestingPlatform.API.Responses.Test;
 
 namespace TestingPlatform.Controllers
 {
@@ -22,11 +22,33 @@ namespace TestingPlatform.Controllers
             return Ok(mapper.Map<IEnumerable<TestResponse>>(tests));
         }
 
+        [HttpGet("manage")]
+        public async Task<IActionResult> GetAllForManager()
+        {
+            var tests = await testRepository.GetAllTests(null, new List<int>(), new List<int>());
+            return Ok(mapper.Map<IEnumerable<TestForManagerResponse>>(tests));
+        }
+
         [HttpGet("{id:int}")]
         public async Task<IActionResult> GetTestById(int id)
         {
             var test = await testRepository.GetTestById(id);
             return Ok(mapper.Map<TestResponse>(test));
+        }
+
+        [HttpGet("{id:int}/manage")]
+        public async Task<IActionResult> GetForManagerById(int id)
+        {
+            var test = await testRepository.GetTestById(id);
+            return Ok(mapper.Map<TestForManagerResponse>(test));
+        }
+
+        [HttpGet("{id:int}/student")]
+        public async Task<IActionResult> GetForStudentById(int id)
+        {
+            var test = await testRepository.GetTestById(id);
+
+            return Ok(mapper.Map<TestForStudentResponse>(test));
         }
 
         [HttpPost]
