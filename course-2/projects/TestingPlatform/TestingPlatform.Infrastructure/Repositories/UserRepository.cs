@@ -40,8 +40,7 @@ namespace TestingPlatform.Infrastructure.Repositories
             user.FirstName = userDto.FirstName;
             user.LastName = userDto.LastName;
             user.MiddleName = userDto.MiddleName;
-            user.PasswordHash = userDto.Password;
-
+            user.PasswordHash = BCrypt.Net.BCrypt.HashPassword(userDto.Password);
 
             await _db.Users.AddAsync(user);
             await _db.SaveChangesAsync();
