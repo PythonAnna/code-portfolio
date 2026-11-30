@@ -123,20 +123,20 @@ namespace TestingPlatform.Infrastructure.Repositories
             logger.LogInformation("Тест Id={TestId} успешно удален", id);
         }
 
-        //public async Task<List<TestDto>> GetAllForStudentAsync(int studentId)
-        //{
-        //    var tests = await _db.Tests
-        //        .Where(t => t.IsPublic)
-        //        .Where(
-        //            t => t.Students.Any(s => s.Id == studentId)
-        //        || t.Courses.Any(c => c.Groups.Any(g => g.Students.Any(s => s.Id == studentId)))
-        //        || t.Projects.Any(p => p.Groups.Any(g => g.Students.Any(s => s.Id == studentId)))
-        //        || t.Directions.Any(d => d.Groups.Any(g => g.Students.Any(s => s.Id == studentId))))
-        //        .ToListAsync();
+        public async Task<List<TestDto>> GetAllForStudentAsync(int studentId)
+        {
+            var tests = await _db.Tests
+                .Where(t => t.IsPublic)
+                .Where(
+                    t => t.Students.Any(s => s.Id == studentId)
+                || t.Courses.Any(c => c.Groups.Any(g => g.Students.Any(s => s.Id == studentId)))
+                || t.Projects.Any(p => p.Groups.Any(g => g.Students.Any(s => s.Id == studentId)))
+                || t.Directions.Any(d => d.Groups.Any(g => g.Students.Any(s => s.Id == studentId))))
+                .ToListAsync();
 
-        //    await RefreshPublicationStatuses();
-        //    return mapper.Map<List<TestDto>>(tests);
-        //}
+            await RefreshPublicationStatuses();
+            return mapper.Map<List<TestDto>>(tests);
+        }
 
         //public async Task<IEnumerable<TestDto>> GetTopRecentAsync(int count = 5)
         //{

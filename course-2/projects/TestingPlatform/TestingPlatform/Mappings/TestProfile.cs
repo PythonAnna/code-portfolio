@@ -49,7 +49,7 @@ namespace TestingPlatform.API.Mappings
                 .ForMember(d => d.DurationMinutes, m => m.MapFrom(s => s.DurationMinutes))
                 .ForMember(d => d.PassingScore, m => m.MapFrom(s => s.PassingScore))
                 .ForMember(d => d.MaxAttempts, m => m.MapFrom(s => s.MaxAttempts))
-                .ForMember(d => d.IsPublic, m => m.Ignore())
+                //.ForMember(d => d.IsPublic, m => m.Ignore())
                 .ForMember(d => d.Students, m => m.Ignore())
                 .ForMember(d => d.Projects, m => m.Ignore())
                 .ForMember(d => d.Courses, m => m.Ignore())
