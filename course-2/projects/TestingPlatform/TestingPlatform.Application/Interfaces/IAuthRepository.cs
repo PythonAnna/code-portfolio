@@ -9,6 +9,6 @@ namespace TestingPlatform.Application.Interfaces
 {
     public interface IAuthRepository
     {
-        Task<UserDto> AuthorizeUser(UserLoginDto);
+        Task<UserDto> AuthorizeUser(UserLoginDto userLoginDto);
     }
 }

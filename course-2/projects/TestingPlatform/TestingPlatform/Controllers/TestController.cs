@@ -8,6 +8,8 @@ using TestingPlatform.Application.Dtos;
 using TestingPlatform.Application.Interfaces;
 using TestingPlatform.Infrastructure.Repositories;
 using TestingPlatform.Domain.Enum;
+using Microsoft.AspNetCore.Authorization;
+using System.Security.Claims;
 
 namespace TestingPlatform.Controllers
 {
@@ -27,6 +29,17 @@ namespace TestingPlatform.Controllers
         {
             var test = await testRepository.GetTestById(id);
             return Ok(mapper.Map<TestResponse>(test));
+        }
+
+        [HttpGet("manage")]
+        [Authorize(Roles = "Manager")]
+        [ProducesResponseType(typeof(IEnumerable<TestResponse>), StatusCodes.Status200OK)]
+        public async Task<IActionResult> GetTestsForManager([FromQuery] bool? isPublic, [FromQuery] List<int> groupIds, [FromQuery] List<int> studentIds)
+        {
+            var userId = HttpContext.User.Claims.FirstOrDefault(c => c.Type == ClaimTypes.NameIdentifier)?.Value;
+            var tests = await testRepository.GetAllTests(isPublic, groupIds, studentIds);
+
+            return Ok(mapper.Map<IEnumerable<TestResponse>>(tests));
         }
 
         [HttpPost]

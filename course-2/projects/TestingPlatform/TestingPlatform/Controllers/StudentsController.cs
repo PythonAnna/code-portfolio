@@ -5,11 +5,13 @@ using TestingPlatform.API.Requests.Student;
 using TestingPlatform.Application.Dtos;
 using TestingPlatform.Domain.Enum;
 using TestingPlatform.API.Responses.Student;
+using Microsoft.AspNetCore.Authorization;
 
 
 namespace TestingPlatform.Controllers
 {
     [ApiController]
+    [Authorize]
     [Route("api/[controller]")]
     public class StudentsController(IStudentRepository studentRepository, IUserRepository userRepository, IMapper mapper) : ControllerBase
     {

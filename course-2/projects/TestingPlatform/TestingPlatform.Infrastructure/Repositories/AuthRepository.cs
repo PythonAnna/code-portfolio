@@ -23,6 +23,9 @@ namespace TestingPlatform.Infrastructure.Repositories
             if(!BCrypt.Net.BCrypt.Verify(userLoginDto.Password, user.PasswordHash))
                 throw new ArgumentException("Не верный логин или пароль");
 
+            //var token = tokenService.CreateAccessToken(mapper.Map<UserDto>(user));
+            //return token;
+
             return mapper.Map<UserDto>(user);
         }
     }

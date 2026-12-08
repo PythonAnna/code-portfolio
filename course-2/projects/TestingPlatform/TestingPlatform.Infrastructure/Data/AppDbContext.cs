@@ -1,4 +1,5 @@
 ﻿using Microsoft.EntityFrameworkCore;
+using TestingPlatform.Application.Dtos;
 using TestingPlatform.Domain.Models;
 
 namespace TestingPlatform.Infrastructure.Data;
@@ -19,6 +20,7 @@ public class AppDbContext: DbContext
     public DbSet<UserAttemptAnswer> UserAttemptAnswers => Set<UserAttemptAnswer>();
     public DbSet<UserSelectedOption> UserSelectedOptions => Set<UserSelectedOption>();
     public DbSet<UserTextAnswer> UserTextAnswers => Set<UserTextAnswer>();
+    public DbSet<RefreshToken> RefreshTokens => Set<RefreshToken>();
 
     public AppDbContext(DbContextOptions<AppDbContext> options) : base(options)
     {
@@ -26,6 +28,16 @@ public class AppDbContext: DbContext
     }
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
+        modelBuilder.Entity<RefreshToken>(e =>
+        {
+            e.HasKey(x => x.Id);
+            e.HasIndex(x => x.TokenHash);
+
+            e.HasOne(x => x.User)
+                .WithMany(u => u.RefreshTokens)
+                .HasForeignKey(x => x.UserId);
+        });
+
         modelBuilder.Entity<User>(e =>
         {
             e.HasKey(x => x.Id);

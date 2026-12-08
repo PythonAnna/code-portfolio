@@ -8,3 +8,4 @@
 - [Домашняя работа 6](./Homework6/TestingPlatform)
 - [Домашняя работа 7](./Homework7/TestingPlatform)
 - [Домашняя работа 8](./Homework8/TestingPlatform)
+- [Домашняя работа 9](./Homework9/TestingPlatform)
