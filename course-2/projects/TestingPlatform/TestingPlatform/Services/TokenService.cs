@@ -13,9 +13,11 @@ namespace TestingPlatform.API.Services
     public class TokenService: ITokenService
     {
         private readonly JwtOptions _jwtOptions;
+        private readonly byte[] _key;
         public TokenService(IOptions<JwtOptions> options)
         {
             _jwtOptions = options.Value;
+            _key = Encoding.UTF8.GetBytes(_jwtOptions.Key);
         }
         public string CreateAccessToken(UserDto user)
         {
@@ -23,15 +25,14 @@ namespace TestingPlatform.API.Services
             { 
                 new Claim(ClaimTypes.NameIdentifier, user.Id.ToString()),
                 new Claim(ClaimTypes.Role, user.Role.ToString()),
+                new Claim(ClaimTypes.Email, user.Email ?? string.Empty),
                 new Claim(ClaimTypes.Name, user.Login)
             };
 
             var expires = DateTime.UtcNow.AddMinutes(_jwtOptions.AccessTokenMinutes);
 
-            var key = Encoding.UTF8.GetBytes(_jwtOptions.Key);
-
             var credentials = new SigningCredentials(
-                    new SymmetricSecurityKey(key), 
+                    new SymmetricSecurityKey(_key), 
                     SecurityAlgorithms.HmacSha256
                 );
 

@@ -2388,3 +2388,295 @@ LIMIT 1
 2026-12-02 21:13:37.330 +03:00 [INF] Executed action TestingPlatform.API.Controllers.AuthController.Authorize (TestingPlatform.API) in 2087.5194ms
 2026-12-02 21:13:37.333 +03:00 [INF] Executed endpoint 'TestingPlatform.API.Controllers.AuthController.Authorize (TestingPlatform.API)'
 2026-12-02 21:13:37.344 +03:00 [INF] Request finished HTTP/2 POST https://localhost:7071/api/Auth - 200 null text/plain; charset=utf-8 2200.9954ms
+2026-12-09 20:03:27.981 +03:00 [INF] Executed DbCommand (29ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*) FROM "sqlite_master" WHERE "name" = '__EFMigrationsHistory' AND "type" = 'table';
+2026-12-09 20:03:28.102 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*) FROM "sqlite_master" WHERE "name" = '__EFMigrationsHistory' AND "type" = 'table';
+2026-12-09 20:03:28.173 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT "MigrationId", "ProductVersion"
+FROM "__EFMigrationsHistory"
+ORDER BY "MigrationId";
+2026-12-09 20:03:28.227 +03:00 [INF] Applying migration '20261209170240_AddRefreshTokens'.
+2026-12-09 20:03:28.518 +03:00 [ERR] Failed executing DbCommand (5ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE "Courses" (
+    "Id" INTEGER NOT NULL CONSTRAINT "PK_Courses" PRIMARY KEY AUTOINCREMENT,
+    "Name" TEXT NOT NULL
+);
+2026-12-09 20:06:29.754 +03:00 [INF] Executed DbCommand (26ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+PRAGMA journal_mode = 'wal';
+2026-12-09 20:06:30.365 +03:00 [INF] Executed DbCommand (192ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE "__EFMigrationsHistory" (
+    "MigrationId" TEXT NOT NULL CONSTRAINT "PK___EFMigrationsHistory" PRIMARY KEY,
+    "ProductVersion" TEXT NOT NULL
+);
+2026-12-09 20:06:30.403 +03:00 [INF] Executed DbCommand (7ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*) FROM "sqlite_master" WHERE "name" = '__EFMigrationsHistory' AND "type" = 'table';
+2026-12-09 20:06:30.424 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT "MigrationId", "ProductVersion"
+FROM "__EFMigrationsHistory"
+ORDER BY "MigrationId";
+2026-12-09 20:06:30.475 +03:00 [INF] Applying migration '20261209170240_AddRefreshTokens'.
+2026-12-09 20:06:30.683 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE "Courses" (
+    "Id" INTEGER NOT NULL CONSTRAINT "PK_Courses" PRIMARY KEY AUTOINCREMENT,
+    "Name" TEXT NOT NULL
+);
+2026-12-09 20:06:30.687 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE "Directions" (
+    "Id" INTEGER NOT NULL CONSTRAINT "PK_Directions" PRIMARY KEY AUTOINCREMENT,
+    "Name" TEXT NOT NULL
+);
+2026-12-09 20:06:30.691 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE "Projects" (
+    "Id" INTEGER NOT NULL CONSTRAINT "PK_Projects" PRIMARY KEY AUTOINCREMENT,
+    "Name" TEXT NOT NULL
+);
+2026-12-09 20:06:30.695 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE "Tests" (
+    "Id" INTEGER NOT NULL CONSTRAINT "PK_Tests" PRIMARY KEY AUTOINCREMENT,
+    "Title" TEXT NOT NULL,
+    "Description" TEXT NOT NULL,
+    "IsRepeatable" INTEGER NOT NULL DEFAULT 0,
+    "Type" TEXT NOT NULL,
+    "CreatedAt" TEXT NOT NULL DEFAULT (CURRENT_TIMESTAMP),
+    "PublishedAt" TEXT NOT NULL,
+    "Deadline" TEXT NOT NULL,
+    "DurationMinutes" INTEGER NULL,
+    "IsPublic" INTEGER NOT NULL DEFAULT 0,
+    "PassingScore" INTEGER NULL,
+    "MaxAttempts" INTEGER NULL
+);
+2026-12-09 20:06:30.700 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE "Users" (
+    "Id" INTEGER NOT NULL CONSTRAINT "PK_Users" PRIMARY KEY AUTOINCREMENT,
+    "Login" TEXT NOT NULL,
+    "PasswordHash" TEXT NOT NULL,
+    "Email" TEXT NOT NULL,
+    "FirstName" TEXT NOT NULL,
+    "MiddleName" TEXT NULL,
+    "LastName" TEXT NOT NULL,
+    "CreatedAt" TEXT NOT NULL DEFAULT (CURRENT_TIMESTAMP),
+    "Role" TEXT NOT NULL
+);
+2026-12-09 20:06:30.706 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE "Groups" (
+    "Id" INTEGER NOT NULL CONSTRAINT "PK_Groups" PRIMARY KEY AUTOINCREMENT,
+    "Name" TEXT NOT NULL,
+    "DirectionId" INTEGER NOT NULL,
+    "CourseId" INTEGER NOT NULL,
+    "ProjectId" INTEGER NOT NULL,
+    CONSTRAINT "FK_Groups_Courses_CourseId" FOREIGN KEY ("CourseId") REFERENCES "Courses" ("Id") ON DELETE RESTRICT,
+    CONSTRAINT "FK_Groups_Directions_DirectionId" FOREIGN KEY ("DirectionId") REFERENCES "Directions" ("Id") ON DELETE RESTRICT,
+    CONSTRAINT "FK_Groups_Projects_ProjectId" FOREIGN KEY ("ProjectId") REFERENCES "Projects" ("Id") ON DELETE RESTRICT
+);
+2026-12-09 20:06:30.712 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE "Questions" (
+    "Id" INTEGER NOT NULL CONSTRAINT "PK_Questions" PRIMARY KEY AUTOINCREMENT,
+    "Text" TEXT NOT NULL,
+    "Number" INTEGER NOT NULL,
+    "Description" TEXT NOT NULL,
+    "AnswerType" TEXT NOT NULL,
+    "IsScoring" INTEGER NOT NULL DEFAULT 1,
+    "MaxScore" INTEGER NULL,
+    "TestId" INTEGER NOT NULL,
+    CONSTRAINT "FK_Questions_Tests_TestId" FOREIGN KEY ("TestId") REFERENCES "Tests" ("Id") ON DELETE CASCADE
+);
+2026-12-09 20:06:30.717 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE "test_courses" (
+    "CoursesId" INTEGER NOT NULL,
+    "TestsId" INTEGER NOT NULL,
+    CONSTRAINT "PK_test_courses" PRIMARY KEY ("CoursesId", "TestsId"),
+    CONSTRAINT "FK_test_courses_Courses_CoursesId" FOREIGN KEY ("CoursesId") REFERENCES "Courses" ("Id") ON DELETE CASCADE,
+    CONSTRAINT "FK_test_courses_Tests_TestsId" FOREIGN KEY ("TestsId") REFERENCES "Tests" ("Id") ON DELETE CASCADE
+);
+2026-12-09 20:06:30.724 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE "test_directions" (
+    "DirectionsId" INTEGER NOT NULL,
+    "TestsId" INTEGER NOT NULL,
+    CONSTRAINT "PK_test_directions" PRIMARY KEY ("DirectionsId", "TestsId"),
+    CONSTRAINT "FK_test_directions_Directions_DirectionsId" FOREIGN KEY ("DirectionsId") REFERENCES "Directions" ("Id") ON DELETE CASCADE,
+    CONSTRAINT "FK_test_directions_Tests_TestsId" FOREIGN KEY ("TestsId") REFERENCES "Tests" ("Id") ON DELETE CASCADE
+);
+2026-12-09 20:06:30.731 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE "test_projects" (
+    "ProjectsId" INTEGER NOT NULL,
+    "TestsId" INTEGER NOT NULL,
+    CONSTRAINT "PK_test_projects" PRIMARY KEY ("ProjectsId", "TestsId"),
+    CONSTRAINT "FK_test_projects_Projects_ProjectsId" FOREIGN KEY ("ProjectsId") REFERENCES "Projects" ("Id") ON DELETE CASCADE,
+    CONSTRAINT "FK_test_projects_Tests_TestsId" FOREIGN KEY ("TestsId") REFERENCES "Tests" ("Id") ON DELETE CASCADE
+);
+2026-12-09 20:06:30.738 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE "RefreshTokens" (
+    "Id" INTEGER NOT NULL CONSTRAINT "PK_RefreshTokens" PRIMARY KEY AUTOINCREMENT,
+    "TokenHash" TEXT NOT NULL,
+    "UserId" INTEGER NOT NULL,
+    "CreatedAt" TEXT NOT NULL,
+    "ExpiresAt" TEXT NOT NULL,
+    "RevokedAt" TEXT NULL,
+    "IsActive" INTEGER NOT NULL,
+    CONSTRAINT "FK_RefreshTokens_Users_UserId" FOREIGN KEY ("UserId") REFERENCES "Users" ("Id") ON DELETE CASCADE
+);
+2026-12-09 20:06:30.743 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE "Students" (
+    "Id" INTEGER NOT NULL CONSTRAINT "PK_Students" PRIMARY KEY AUTOINCREMENT,
+    "Phone" TEXT NOT NULL,
+    "VkProfileLink" TEXT NOT NULL,
+    "UserId" INTEGER NOT NULL,
+    CONSTRAINT "FK_Students_Users_UserId" FOREIGN KEY ("UserId") REFERENCES "Users" ("Id") ON DELETE CASCADE
+);
+2026-12-09 20:06:30.749 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE "test_groups" (
+    "GroupsId" INTEGER NOT NULL,
+    "TestsId" INTEGER NOT NULL,
+    CONSTRAINT "PK_test_groups" PRIMARY KEY ("GroupsId", "TestsId"),
+    CONSTRAINT "FK_test_groups_Groups_GroupsId" FOREIGN KEY ("GroupsId") REFERENCES "Groups" ("Id") ON DELETE CASCADE,
+    CONSTRAINT "FK_test_groups_Tests_TestsId" FOREIGN KEY ("TestsId") REFERENCES "Tests" ("Id") ON DELETE CASCADE
+);
+2026-12-09 20:06:30.754 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE "Answers" (
+    "Id" INTEGER NOT NULL CONSTRAINT "PK_Answers" PRIMARY KEY AUTOINCREMENT,
+    "Text" TEXT NOT NULL,
+    "IsCorrect" INTEGER NOT NULL,
+    "QuestionId" INTEGER NOT NULL,
+    CONSTRAINT "FK_Answers_Questions_QuestionId" FOREIGN KEY ("QuestionId") REFERENCES "Questions" ("Id") ON DELETE CASCADE
+);
+2026-12-09 20:06:30.759 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE "Attempts" (
+    "Id" INTEGER NOT NULL CONSTRAINT "PK_Attempts" PRIMARY KEY AUTOINCREMENT,
+    "StartedAt" TEXT NOT NULL DEFAULT (CURRENT_TIMESTAMP),
+    "SubmittedAt" TEXT NULL,
+    "Score" INTEGER NULL,
+    "TestId" INTEGER NOT NULL,
+    "StudentId" INTEGER NOT NULL,
+    CONSTRAINT "FK_Attempts_Students_StudentId" FOREIGN KEY ("StudentId") REFERENCES "Students" ("Id") ON DELETE CASCADE,
+    CONSTRAINT "FK_Attempts_Tests_TestId" FOREIGN KEY ("TestId") REFERENCES "Tests" ("Id") ON DELETE RESTRICT
+);
+2026-12-09 20:06:30.765 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE "group_students" (
+    "GroupsId" INTEGER NOT NULL,
+    "StudentsId" INTEGER NOT NULL,
+    CONSTRAINT "PK_group_students" PRIMARY KEY ("GroupsId", "StudentsId"),
+    CONSTRAINT "FK_group_students_Groups_GroupsId" FOREIGN KEY ("GroupsId") REFERENCES "Groups" ("Id") ON DELETE CASCADE,
+    CONSTRAINT "FK_group_students_Students_StudentsId" FOREIGN KEY ("StudentsId") REFERENCES "Students" ("Id") ON DELETE CASCADE
+);
+2026-12-09 20:06:30.770 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE "test_students" (
+    "StudentsId" INTEGER NOT NULL,
+    "TestsId" INTEGER NOT NULL,
+    CONSTRAINT "PK_test_students" PRIMARY KEY ("StudentsId", "TestsId"),
+    CONSTRAINT "FK_test_students_Students_StudentsId" FOREIGN KEY ("StudentsId") REFERENCES "Students" ("Id") ON DELETE CASCADE,
+    CONSTRAINT "FK_test_students_Tests_TestsId" FOREIGN KEY ("TestsId") REFERENCES "Tests" ("Id") ON DELETE CASCADE
+);
+2026-12-09 20:06:30.778 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE "TestResults" (
+    "Id" INTEGER NOT NULL CONSTRAINT "PK_TestResults" PRIMARY KEY AUTOINCREMENT,
+    "Passed" INTEGER NOT NULL,
+    "TestId" INTEGER NOT NULL,
+    "AttemptId" INTEGER NOT NULL,
+    "StudentId" INTEGER NOT NULL,
+    CONSTRAINT "FK_TestResults_Attempts_AttemptId" FOREIGN KEY ("AttemptId") REFERENCES "Attempts" ("Id") ON DELETE CASCADE,
+    CONSTRAINT "FK_TestResults_Students_StudentId" FOREIGN KEY ("StudentId") REFERENCES "Students" ("Id") ON DELETE CASCADE,
+    CONSTRAINT "FK_TestResults_Tests_TestId" FOREIGN KEY ("TestId") REFERENCES "Tests" ("Id") ON DELETE RESTRICT
+);
+2026-12-09 20:06:30.787 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE "UserAttemptAnswers" (
+    "Id" INTEGER NOT NULL CONSTRAINT "PK_UserAttemptAnswers" PRIMARY KEY AUTOINCREMENT,
+    "IsCorrect" INTEGER NOT NULL,
+    "ScoreAwarded" INTEGER NOT NULL,
+    "AttemptId" INTEGER NOT NULL,
+    "QuestionId" INTEGER NOT NULL,
+    CONSTRAINT "FK_UserAttemptAnswers_Attempts_AttemptId" FOREIGN KEY ("AttemptId") REFERENCES "Attempts" ("Id") ON DELETE CASCADE,
+    CONSTRAINT "FK_UserAttemptAnswers_Questions_QuestionId" FOREIGN KEY ("QuestionId") REFERENCES "Questions" ("Id") ON DELETE RESTRICT
+);
+2026-12-09 20:06:30.795 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE "UserSelectedOptions" (
+    "Id" INTEGER NOT NULL CONSTRAINT "PK_UserSelectedOptions" PRIMARY KEY AUTOINCREMENT,
+    "UserAttemptAnswerId" INTEGER NOT NULL,
+    "AnswerId" INTEGER NOT NULL,
+    CONSTRAINT "FK_UserSelectedOptions_Answers_AnswerId" FOREIGN KEY ("AnswerId") REFERENCES "Answers" ("Id") ON DELETE RESTRICT,
+    CONSTRAINT "FK_UserSelectedOptions_UserAttemptAnswers_UserAttemptAnswerId" FOREIGN KEY ("UserAttemptAnswerId") REFERENCES "UserAttemptAnswers" ("Id") ON DELETE CASCADE
+);
+2026-12-09 20:06:30.802 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE "UserTextAnswers" (
+    "Id" INTEGER NOT NULL CONSTRAINT "PK_UserTextAnswers" PRIMARY KEY AUTOINCREMENT,
+    "TextAnswer" TEXT NOT NULL,
+    "UserAttemptAnswerId" INTEGER NOT NULL,
+    CONSTRAINT "FK_UserTextAnswers_UserAttemptAnswers_UserAttemptAnswerId" FOREIGN KEY ("UserAttemptAnswerId") REFERENCES "UserAttemptAnswers" ("Id") ON DELETE CASCADE
+);
+2026-12-09 20:06:30.812 +03:00 [INF] Executed DbCommand (5ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX "IX_Answers_QuestionId" ON "Answers" ("QuestionId");
+2026-12-09 20:06:30.817 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX "IX_Attempts_StudentId" ON "Attempts" ("StudentId");
+2026-12-09 20:06:30.823 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX "IX_Attempts_TestId" ON "Attempts" ("TestId");
+2026-12-09 20:06:30.827 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE UNIQUE INDEX "IX_Courses_Name" ON "Courses" ("Name");
+2026-12-09 20:06:30.832 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE UNIQUE INDEX "IX_Directions_Name" ON "Directions" ("Name");
+2026-12-09 20:06:30.836 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX "IX_group_students_StudentsId" ON "group_students" ("StudentsId");
+2026-12-09 20:06:30.865 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX "IX_Groups_CourseId" ON "Groups" ("CourseId");
+2026-12-09 20:06:30.869 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX "IX_Groups_DirectionId" ON "Groups" ("DirectionId");
+2026-12-09 20:06:30.873 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE UNIQUE INDEX "IX_Groups_Name" ON "Groups" ("Name");
+2026-12-09 20:06:30.880 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX "IX_Groups_ProjectId" ON "Groups" ("ProjectId");
+2026-12-09 20:06:30.894 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE UNIQUE INDEX "IX_Projects_Name" ON "Projects" ("Name");
+2026-12-09 20:06:30.900 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE UNIQUE INDEX "IX_Questions_TestId_Number" ON "Questions" ("TestId", "Number");
+2026-12-09 20:06:30.905 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX "IX_RefreshTokens_TokenHash" ON "RefreshTokens" ("TokenHash");
+2026-12-09 20:06:30.909 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX "IX_RefreshTokens_UserId" ON "RefreshTokens" ("UserId");
+2026-12-09 20:06:30.914 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE UNIQUE INDEX "IX_Students_UserId" ON "Students" ("UserId");
+2026-12-09 20:06:30.919 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX "IX_test_courses_TestsId" ON "test_courses" ("TestsId");
+2026-12-09 20:06:30.925 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX "IX_test_directions_TestsId" ON "test_directions" ("TestsId");
+2026-12-09 20:06:30.930 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX "IX_test_groups_TestsId" ON "test_groups" ("TestsId");
+2026-12-09 20:06:30.934 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX "IX_test_projects_TestsId" ON "test_projects" ("TestsId");
+2026-12-09 20:06:30.939 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX "IX_test_students_TestsId" ON "test_students" ("TestsId");
+2026-12-09 20:06:30.944 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX "IX_TestResults_AttemptId" ON "TestResults" ("AttemptId");
+2026-12-09 20:06:30.948 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX "IX_TestResults_StudentId" ON "TestResults" ("StudentId");
+2026-12-09 20:06:30.953 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE UNIQUE INDEX "IX_TestResults_TestId_StudentId_AttemptId" ON "TestResults" ("TestId", "StudentId", "AttemptId");
+2026-12-09 20:06:30.959 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE UNIQUE INDEX "IX_UserAttemptAnswers_AttemptId_QuestionId" ON "UserAttemptAnswers" ("AttemptId", "QuestionId");
+2026-12-09 20:06:30.964 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX "IX_UserAttemptAnswers_QuestionId" ON "UserAttemptAnswers" ("QuestionId");
+2026-12-09 20:06:30.969 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE UNIQUE INDEX "IX_Users_Email" ON "Users" ("Email");
+2026-12-09 20:06:30.975 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE UNIQUE INDEX "IX_Users_Login" ON "Users" ("Login");
+2026-12-09 20:06:30.981 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX "IX_UserSelectedOptions_AnswerId" ON "UserSelectedOptions" ("AnswerId");
+2026-12-09 20:06:30.989 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX "IX_UserSelectedOptions_UserAttemptAnswerId" ON "UserSelectedOptions" ("UserAttemptAnswerId");
+2026-12-09 20:06:30.993 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE UNIQUE INDEX "IX_UserTextAnswers_UserAttemptAnswerId" ON "UserTextAnswers" ("UserAttemptAnswerId");
+2026-12-09 20:06:30.997 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+INSERT INTO "__EFMigrationsHistory" ("MigrationId", "ProductVersion")
+VALUES ('20261209170240_AddRefreshTokens', '8.0.0');
+2026-12-09 20:06:31.528 +03:00 [INF] User profile is available. Using 'C:\Users\Anna\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2026-12-09 20:06:32.000 +03:00 [INF] Now listening on: https://localhost:7071
+2026-12-09 20:06:32.005 +03:00 [INF] Now listening on: http://localhost:5098
+2026-12-09 20:06:32.195 +03:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-12-09 20:06:32.197 +03:00 [INF] Hosting environment: Development
+2026-12-09 20:06:32.199 +03:00 [INF] Content root path: C:\Users\Anna\code-portfolio\course-2\projects\TestingPlatform\TestingPlatform
+2026-12-09 20:06:34.174 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7071/swagger/index.html - null null
+2026-12-09 20:06:34.840 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7071/swagger/index.html - 200 null text/html;charset=utf-8 684.4007ms
+2026-12-09 20:06:35.543 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7071/_framework/aspnetcore-browser-refresh.js - null null
+2026-12-09 20:06:35.559 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7071/_framework/aspnetcore-browser-refresh.js - 200 16523 application/javascript; charset=utf-8 15.9539ms
+2026-12-09 20:06:35.825 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7071/_vs/browserLink - null null
+2026-12-09 20:06:36.094 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7071/_vs/browserLink - 200 null text/javascript; charset=UTF-8 269.276ms
+2026-12-09 20:06:36.233 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7071/swagger/v1/swagger.json - null null
+2026-12-09 20:06:38.068 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7071/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 1834.0959ms
